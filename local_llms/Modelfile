@@ -1,0 +1,5 @@
+FROM gpt-oss:20b
+
+SYSTEM """
+You are a helpful assistant.
+"""
