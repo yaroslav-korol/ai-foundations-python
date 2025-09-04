@@ -6,25 +6,15 @@ from pathlib import Path
 from chromadb.config import Settings
 from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain.chains.history_aware_retriever import create_history_aware_retriever
-from langchain.chains.query_constructor.base import AttributeInfo
 from langchain.chains.retrieval import create_retrieval_chain
-from langchain.memory import ConversationBufferMemory  # WILL BE DEPRECATED
 from langchain.prompts import ChatPromptTemplate
-from langchain.retrievers import ContextualCompressionRetriever
-from langchain.retrievers.document_compressors import LLMChainExtractor
-from langchain.retrievers.self_query.base import SelfQueryRetriever
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 
 # from langchain_community.vectorstores import Chroma  # DEPRECATED
 from langchain_chroma import Chroma
-from langchain_community.document_loaders import PyPDFDirectoryLoader, PyPDFLoader
-from langchain_community.embeddings import FakeEmbeddings
+from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_ollama import OllamaEmbeddings, OllamaLLM
-from langchain_openai import (
-    OpenAI,  # Used in commented code block
-    OpenAIEmbeddings,
-)
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, MessagesState, StateGraph
 
@@ -137,21 +127,21 @@ def main():
     # print(f"Similarity Response Metadata: {similarity_response[0].metadata}\n")
     # print(f"MMR Response Metadata: {mmr_response[0].metadata}\n")
 
-    # Addressing Specificity: working with metadata using self-query retriever
-    metadata_field_info = [
-        AttributeInfo(
-            name="source",
-            description="The document the chunk is from, should be one of `docs/test_doc.pdf` or `docs/system_design/`",
-            type="string",
-        ),
-        AttributeInfo(
-            name="page_number",
-            description="The page number of the document the chunk is from.",
-            type="integer",
-        ),
-    ]
+    # # Addressing Specificity: working with metadata using self-query retriever
+    # metadata_field_info = [
+    #     AttributeInfo(
+    #         name="source",
+    #         description="The document the chunk is from, should be one of `docs/test_doc.pdf` or `docs/system_design/`",
+    #         type="string",
+    #     ),
+    #     AttributeInfo(
+    #         name="page_number",
+    #         description="The page number of the document the chunk is from.",
+    #         type="integer",
+    #     ),
+    # ]
 
-    document_content_description = "A document containing information about system design principles, including latency, throughput, and scalability."
+    # document_content_description = "A document containing information about system design principles, including latency, throughput, and scalability."
 
     # # DIFFERENT LLM USAGE
 
